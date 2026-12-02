@@ -1,57 +1,44 @@
-# # Análise de Consumo e Engajamento de Filmes (Streaming)
+#  Streaming Engagement Analytics
 
-Este repositório contém um pipeline de análise exploratória de dados focado no comportamento de consumo de usuários em uma plataforma de streaming de vídeo. O projeto integra metadados de catálogo com registros detalhados de sessões de visualização.
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg) ![Pandas](https://img.shields.io/badge/Pandas-2.0+-green.svg) ![Matplotlib](https://img.shields.io/badge/Matplotlib-3.5+-orange.svg) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-##  Estrutura dos Dados
+Repositório contendo o pipeline de análise exploratória e tratamento de dados focado no comportamento de consumo de usuários em uma plataforma de streaming de vídeo.
 
-A análise baseia-se em dois conjuntos de dados principais carregados de arquivos CSV:
+##  Sobre o Projeto
 
-1. **Catálogo de Filmes (`filmes.csv`)**:
-   - `filme_id`: Identificador único do filme (Chave Primária).
-   - `titulo`: Título da obra.
-   - `genero`: Gênero cinematográfico (Animação, Ação, Comédia, Documentário, Drama, Ficção Científica, Romance, Terror).
-   - `ano_lancamento`: Ano de estreia do filme.
-   - `duracao_min`: Tempo total de duração do filme em minutos.
-   - `classificacao_indicativa`: Faixa etária recomendada.
-   - `diretor_ficticio`: Nome do diretor associado.
+Este projeto realiza a integração e análise multidimensional de duas fontes de dados distintas (catálogo de filmes e registros de sessões de visualizações) para extrair insights estratégicos sobre o tempo de tela, taxas de conclusão de vídeos e preferências de dispositivos por gênero cinematográfico.
 
-2. **Histórico de Visualizações (`visualizacoes.csv`)**:
-   - `visualizacao_id`: Identificador único da sessão.
-   - `filme_id`: Identificador do filme assistido (Chave Estrangeira).
-   - `usuario_id`: Código de identificação do usuário.
-   - `data_hora_inicio`: Timestamp de início da reprodução.
-   - `tempo_assistido_min`: Minutos efetivamente assistidos pelo usuário.
-   - `dispositivo`: Aparelho utilizado (Celular, Computador, Console, Smart TV, Tablet).
-   - `concluido`: Booleano indicando se o usuário assistiu ao filme até o fim.
+##  Arquitetura dos Dados
 
----
+O projeto processa dois conjuntos de dados principais:
+* **`filmes.csv`**: Metadados das obras (ID, Título, Gênero, Ano de Lançamento, Duração e Classificação Indicativa).
+* **`visualizacoes.csv`**: Logs das sessões dos usuários (ID da visualização, ID do usuário, carimbo de data/hora de início, tempo assistido em minutos, dispositivo utilizado e status de conclusão).
 
-##  Pipeline de Desenvolvimento e Análises
+## e Principais Funcionalidades do Pipeline
 
-### 1. Carga e Diagnóstico de Dados
-Leitura rápida dos dados utilizando Pandas para compreender os tipos de variáveis, contagem de registros não nulos e ocupação de memória física.
+1. **Integração de Dados (`Merge`)**: Associação completa entre o catálogo de mídias e as sessões de streaming.
+2. **Tratamento Temporal**: Conversão de strings para objetos `datetime` e validação de consistência lógica (ex: garantir que o filme não foi assistido antes de seu próprio ano de lançamento).
+3. **Métricas de Engajamento**: Cálculo dinâmico do percentual de progresso assistido por sessão de reprodução.
+4. **Agrupamentos Multidimensionais**: Cruzamento avançado utilizando Pandas para avaliar a aderência de formatos por tipo de dispositivo e categoria.
 
-### 2. Integração e Limpeza (Merge & Datetime)
-- Unificação das bases de dados por meio de um `inner join` usando o campo chave `filme_id`.
-- Conversão do campo `data_hora_inicio` para o tipo `datetime` nativo.
-- Extração do ano da visualização para validação de integridade temporal (garantindo que o ano de visualização seja sempre maior ou igual ao ano de lançamento).
+##  Instalação e Requisitos
 
-### 3. Estatísticas Descritivas e Métricas de Engajamento
-- Levantamento de média, mediana, desvio padrão e limites (mínimo e máximo) para as variáveis de tempo de tela.
-- Criação da métrica customizada **Percentual Assistido (`pct_assistido`)**: 
-  $$\text{pct\_assistido} = \left( \frac{\text{tempo\_assistido\_min}}{\text{duracao\_min}} \right) \times 100$$
-- Análise da frequência de visualização por título para identificar a cauda longa de popularidade do catálogo.
+Para executar as análises localmente ou no Google Colab, você precisará instalar as dependências necessárias listadas em `requirements.txt` (ou rodar os seguintes comandos):
 
-### 4. Visão Multidimensional (Dispositivo x Gênero)
-Agrupamento avançado comparando a performance de retenção (`pct_assistido`) e taxas de conclusão (`concluido`) cruzando o dispositivo de acesso e os gêneros das produções.
+```bash
+pip install pandas numpy matplotlib seaborn
+```
 
----
+##  Como Usar
 
-## f Tecnologias Utilizadas
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/seu-usuario/streaming-engagement-analytics.git
+   ```
+2. Certifique-se de que os arquivos `filmes.csv` e `visualizacoes.csv` estejam no mesmo diretório de execução.
+3. Execute o notebook Jupyter ou script principal para gerar as estatísticas e os relatórios agregados.
 
-- **Python 3**
-- **Pandas**: Manipulação de dados estruturados e agregação.
-- **NumPy**: Suporte a operações matemáticas vetoriais.
-- **Matplotlib & Seaborn**: Geração de visualizações e análise gráfica.
+##  Licença
 
----
+Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
+
